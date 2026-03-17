@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Report</title>
+
+<style>
+body{
+font-family:Arial;
+background:silver;
+padding:30px;
+}
+
+.container{
+background:white;
+padding:20px;
+max-width:900px;
+margin:auto;
+border-radius:10px;
+}
+
+h1{
+text-align:center;
+color:brown;
+}
+
+input{
+width:60px;
+padding:5px;
+margin:3px;
+}
+
+.nameInput{
+width:200px;
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+background:#1E90FF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#187bcd;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:brown;
+color:white;
+}
+
+.subjectRow{
+display:flex;
+align-items:center;
+margin-bottom:5px;
+}
+
+.subjectRow span{
+width:150px;
+display:inline-block;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Results</h1>
+
+<p>Student Name:</p>
+<input id="studentName" class="nameInput">
+
+<h3>Subjects</h3>
+
+<div id="marks">
+<div class="subjectRow"><span>Math</span><input class="mark"></div>
+<div class="subjectRow"><span>English</span><input class="mark"></div>
+<div class="subjectRow"><span>Physics</span><input class="mark"></div>
+<div class="subjectRow"><span>Chemistry</span><input class="mark"></div>
+<div class="subjectRow"><span>Biology</span><input class="mark"></div>
+<div class="subjectRow"><span>History</span><input class="mark"></div>
+<div class="subjectRow"><span>Geography</span><input class="mark"></div>
+<div class="subjectRow"><span>Computer</span><input class="mark"></div>
+<div class="subjectRow"><span>Art</span><input class="mark"></div>
+<div class="subjectRow"><span>Sports</span><input class="mark"></div>
+<div class="subjectRow"><span>Islamic Studies</span><input class="mark"></div>
+<div class="subjectRow"><span>Economics</span><input class="mark"></div>
+<div class="subjectRow"><span>Logic</span><input class="mark"></div>
+<div class="subjectRow"><span>Literature</span><input class="mark"></div>
+<div class="subjectRow"><span>Pashto</span><input class="mark"></div>
+<div class="subjectRow"><span>Dari</span><input class="mark"></div>
+<div class="subjectRow"><span>Research</span><input class="mark"></div>
+</div>
+
+<br>
+
+<button onclick="addStudent()">Add</button>
+<button onclick="clearAll()" style="background:red;">Clear All</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Total Marks</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody id="studentList"></tbody>
+<p>Design & Developed by Tayeba Sediqi</p>
+</table>
+
+</div>
+
+<script>
+    // move with enter
+let markInputs = document.querySelectorAll(".mark");
+markInputs.forEach((input, index) => {
+  input.addEventListener("keydown", function(e) {
+    if(e.key === "Enter"){
+      e.preventDefault(); // جلوگیری از رفتار پیش‌فرض
+      if(index + 1 < markInputs.length){
+        markInputs[index + 1].focus(); // رفتن به input بعدی
+      } else {
+        document.getElementById("studentName").focus(); // یا بازگشت به نام شاگرد
+      }
+    }
+  });
+});
+function addStudent(){
+let name=document.getElementById("studentName").value;
+let marks=document.querySelectorAll(".mark");
+
+let total=0;
+marks.forEach(function(m){
+let value=Number(m.value);
+if(value){
+total+=value;
+}
+});
+
+let percentage=(total/(marks.length*100))*100;
+
+let table=document.getElementById("studentList");
+let row=document.createElement("tr");
+
+row.innerHTML=
+"<td>"+name+"</td>"+
+"<td>"+total+"</td>"+
+"<td>"+percentage.toFixed(2)+"%</td>";
+
+table.appendChild(row);
+
+document.getElementById("studentName").value="";
+marks.forEach(function(m){ m.value=""; });
+}
+
+// تابع پاک کردن همه
+function clearAll(){
+let confirmClear = confirm("Are you sure that you want to clear the inputs?");
+if(confirmClear){
+
+let marks=document.querySelectorAll(".mark");
+
+marks.forEach(function(m){
+m.value="";
+});
+
+document.getElementById("studentName").value="";
+}
+}
+</script>
+
+</body>
+</html> 
+
+
+
